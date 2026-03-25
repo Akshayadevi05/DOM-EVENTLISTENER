@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All-in-One Task</title>
+</head>
+<body>
+
+  <form id="myForm">
+    <input type="text" id="myInput" placeholder="Type something..." />
+    <button type="submit">Submit</button>
+  </form>
+
+  <button id="myButton" style="margin-top: 2rem;">Click Me</button>
+
+  <p id="liveOutput"></p>
+  <p id="submitOutput"></p>
+
+  <script>
+    const input = document.getElementById("myInput");
+    const button = document.getElementById("myButton");
+    const form = document.getElementById("myForm");
+    const liveOutput = document.getElementById("liveOutput");
+    const submitOutput = document.getElementById("submitOutput");
+
+    // Show input value when typing
+    input.addEventListener("input", function() {
+      liveOutput.textContent = "Typing: " + input.value;
+    });
+
+    // Button click event
+    button.addEventListener("click", function() {
+      alert("Button clicked! Input value: " + input.value);
+    });
+
+    // Form submit event
+    form.addEventListener("submit", function(event) {
+      event.preventDefault();
+      submitOutput.textContent = "Form submitted with: " + input.value;
+    });
+  </script>
+
+</body>
+</html>

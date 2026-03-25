@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Sync vs Async Demo</title>
+  <style>
+    body { font-family: Arial; }
+    button { margin: 5px; padding: 8px; }
+    #output { margin-top: 15px; }
+  </style>
+</head>
+<body>
+
+<h2>Synchronous and Asynchronous Execution</h2>
+
+<button onclick="runSync()">Run Synchronous</button>
+<button onclick="runAsync()">Run Asynchronous</button>
+<button onclick="runMessage()">Message After 2s</button>
+<button onclick="runCounter()">Start Counter</button>
+
+<p id="output"></p>
+
+<script>
+let output = document.getElementById("output");
+
+// ---------- SYNCHRONOUS ----------
+function runSync() {
+  output.innerHTML = "";
+
+  
+  output.innerHTML += "Task 1 started<br>";
+  output.innerHTML += "Task 1 finished<br>";
+
+  
+  output.innerHTML += "Task 2 started<br>";
+  output.innerHTML += "Task 2 finished<br>";
+
+  
+  output.innerHTML += "Task 3 started<br>";
+  output.innerHTML += "Task 3 finished<br>";
+}
+
+//ASYNCHRONOUS 
+function runAsync() {
+  output.innerHTML = "";
+
+  output.innerHTML += "Task 1 started<br>";
+  setTimeout(() => {
+    output.innerHTML += "Task 1 finished (2s)<br>";
+  }, 2000);
+
+  output.innerHTML += "Task 2 started<br>";
+  setTimeout(() => {
+    output.innerHTML += "Task 2 finished (1s)<br>";
+  }, 1000);
+
+
+  output.innerHTML += "Task 3 started<br>";
+  setTimeout(() => {
+    output.innerHTML += "Task 3 finished (3s)<br>";
+  }, 3000);
+}
+
+//MESSAGE AFTER 2 SECONDS
+function runMessage() {
+  output.innerHTML = "Waiting...<br>";
+
+  setTimeout(() => {
+    output.innerHTML += "Message printed after 2 seconds<br>";
+  }, 2000);
+}
+
+//COUNTER EVERY 1 SECOND
+function runCounter() {
+  output.innerHTML = "";
+  let count = 1;
+
+  let interval = setInterval(() => {
+    output.innerHTML += "Count: " + count + "<br>";
+    count++;
+
+    if (count > 5) {
+      clearInterval(interval);
+      output.innerHTML += "Counter stopped<br>";
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
